@@ -66,33 +66,33 @@ vector<vector<char>> rotate_matrix(vector<vector<char>> mat, int k = 0){
         int r = i;
         for (int c = i; c < (mat.size() - i); c++){
             cout << "idx1: " << idx << endl;
-            if (idx >= mat.size()){
-                idx = idx % mat.size();
+            if (idx >= circles[i].size()){
+                idx = circles[i].size();
             }
             result[r][c] = circles[i][idx];
-            idx = idx + c - i;
+            idx++;
         }
 
         // right
         int c = mat.size() - i - 1;
         for (int r = i + 1; r < (mat.size() - i); r++){
             cout << "idx2: " << idx << endl;
-            if (idx >= mat.size()){
-                idx = idx % mat.size();
+            if (idx >= circles[i].size()){
+                idx = idx % circles[i].size();
             }
             result[r][c] = circles[i][idx];
-            idx = idx + r - i - 1;
+            idx++;
         }
 
         // bottom
         r = mat.size() -i -1;
         for (int c = mat.size() -i -2; c >= i; c--){
             cout << "idx3: " << idx << endl;
-            if (idx >= mat.size()){
-                idx = idx % mat.size();
+            if (idx >= circles[i].size()){
+                idx = idx % circles[i].size();
             }
             result[r][c] = circles[i][idx];
-            idx = idx + c - mat.size() +i +2;
+            idx ++;
         }
 
 
@@ -100,11 +100,11 @@ vector<vector<char>> rotate_matrix(vector<vector<char>> mat, int k = 0){
         c = i;
         for (int r = mat.size() -i -2; r > i; r--){
             cout << "idx1: " << idx << endl;
-            if (idx >= mat.size()){
-                idx = idx % mat.size();
+            if (idx >= circles[i].size()){
+                idx = idx % circles[i].size();
             }
             result[r][c] = circles[i][idx];
-            idx = idx + r -mat.size() +i +2;
+            idx ++;
         }
     }
 
