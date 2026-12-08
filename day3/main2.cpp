@@ -1,5 +1,5 @@
 
-#include "puzzle1.h"
+#include "puzzle2.h"
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -7,14 +7,32 @@
 
 using namespace std;
 
-vector<string> read_test_from_file(string fname);
+typedef vector<vector<char>> mat_type;
+
+mat_type read_test_from_file(string fname);
 
 int main(){
+     
+     mat_type test1 = read_test_from_file("test1.txt");
+     mat_type test2 = read_test_from_file("test2");
+     mat_type test3 = read_test_from_file("test3");
+     mat_type test4 = read_test_from_file("test4");
+     mat_type test5 = read_test_from_file("test5");
 
-    return 0;
+     int res = solution(test1);
+     cout << "test1: " << res << endl ;
+     res = solution(test2);
+     cout << "test2: " << res << endl ;
+     res = solution(test3);
+     cout << "test3: " << res << endl ;
+     res = solution(test4);
+     cout << "test4: " << res << endl ;
+     res = solution(test5);
+     cout << "test5: " << res << endl ;
+     return 0;
 }
 
-vector<string> read_test_from_file(string fname){
+mat_type read_test_from_file(string fname){
      ifstream file(fname);
 
      if(!file.is_open()){
@@ -23,9 +41,13 @@ vector<string> read_test_from_file(string fname){
      }
 
      string line;
-     vector<string> test;
+     mat_type test;
      while(getline(file, line)){
-          test.push_back(line);
+          vector<char> tmp;
+          for (const char& x: line){
+               tmp.push_back(x);
+          }
+          test.push_back(tmp);
      }
      file.close();
      return test;

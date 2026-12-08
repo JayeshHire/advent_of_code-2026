@@ -50,13 +50,13 @@ vector<vector<char>> rotate_matrix(vector<vector<char>> mat, int k = 0){
 
 
 
-    // for (int i = 0; i< circles.size(); i++){
-    //     cout << "printing circle no. " << i << endl;
-    //     for (int j = 0; j < circles[i].size(); j++){
-    //         cout << circles[i][j] << " ";
-    //     }
-    //     cout << endl;
-    // }
+    for (int i = 0; i< circles.size(); i++){
+        cout << "printing circle no. " << i << endl;
+        for (int j = 0; j < circles[i].size(); j++){
+            cout << circles[i][j] << " ";
+        }
+        cout << endl;
+    }
     vector<char> x(mat.size(), 'x');
     vector<vector<char>> result(mat.size(), x);
     for (int i = 0; i < rings; i++){
@@ -67,7 +67,7 @@ vector<vector<char>> rotate_matrix(vector<vector<char>> mat, int k = 0){
         for (int c = i; c < (mat.size() - i); c++){
             cout << "idx1: " << idx << endl;
             if (idx >= circles[i].size()){
-                idx = circles[i].size();
+                idx = idx %circles[i].size();
             }
             result[r][c] = circles[i][idx];
             idx++;
