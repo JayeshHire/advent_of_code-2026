@@ -18,6 +18,7 @@ int main(){
      mat_type test3 = read_test_from_file("test3");
      mat_type test4 = read_test_from_file("test4");
      mat_type test5 = read_test_from_file("test5");
+     mat_type final_test = read_test_from_file("final_test");
 
      int res = solution(test1);
      cout << "test1: " << res << endl ;
@@ -27,8 +28,8 @@ int main(){
      cout << "test3: " << res << endl ;
      res = solution(test4);
      cout << "test4: " << res << endl ;
-     res = solution(test5);
-     cout << "test5: " << res << endl ;
+     res = solution(final_test);
+     cout << "final_test: " << res << endl ;
      return 0;
 }
 
