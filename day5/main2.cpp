@@ -1,5 +1,5 @@
 #include "puzzle2.h"
-
+#include <fstream>
 
 using namespace std;
 
@@ -9,12 +9,16 @@ vector<string> read_test_from_file(string fname);
 
 int main(){
     vector<string> test = read_test_from_file("test2");
+    vector<string> f_test = read_test_from_file("final_test");
+
     ofstream logfile("debug2.log");
 
     long int res = solution(&logfile, test);
-
     cout << "result for test1: " << res << endl ;
 
+    res = solution(&logfile, f_test);
+    cout << "result of final test: " << res << endl ;
+    
     logfile.close();
     return 0;
 }
